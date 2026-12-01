@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ConectaU conecta estudiantes universitarios por intereses, disponibilidad y cercanía.">
+  <meta name="theme-color" content="#f5f6fb">
+  <title>ConectaU | Comunidad universitaria</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar-enlace" href="#contenido-principal">Saltar al contenido</a>
+  <div id="aplicacion" aria-live="polite"></div>
+
+ 
+  <template id="publico-cabecera-plantilla">
+    <header class="publico-cabecera">
+      <div class="publico-cabecera-interior">
+        <a class="publico-logotipo" href="#portada-inicio" data-accion="volver-portada" aria-label="ConectaU, inicio">
+          <img src="imagenes/loguito.png" alt="Logo ConectaU" class="publico-logotipo-imagen"><span>Conecta<span>U</span></span>
+        </a>
+        <button class="publico-menu-alternar" type="button" aria-label="Abrir menú" aria-expanded="false"><img src="iconos/menu.svg" alt="" class="icono"></button>
+        <nav class="publico-navegacion" aria-label="Navegación principal">{{NAV_MARKUP}}</nav>
+        <div class="publico-autenticacion-acciones">{{ACTION_MARKUP}}</div>
+      </div>
+    </header>
+  </template>
+
+  <template id="publico-aplicacion-pie-plantilla">
+    <footer class="publico-aplicacion-pie">
+      <div class="publico-contenedor publico-aplicacion-pie-interior">
+        <span>© {{YEAR}} ConectaU · Proyecto académico</span><button type="button" class="enlace-boton" data-accion="abrir-accesibilidad">Configuración</button>
+      </div>
+    </footer>
+  </template>
+
+  <template id="aplicacion-estructura-plantilla">
+    <div class="publico-sitio publico-aplicacion-sitio">
+      {{PUBLIC_HEADER}}
+      <main class="publico-aplicacion-principal" id="contenido-principal">
+        <div class="contenido-envoltorio publico-aplicacion-contenido">
+          <div id="aplicacion-pantalla-espacio">{{APP_VIEW}}</div>
+          <div class="pie-nota"><button type="button" class="enlace-boton" data-accion="abrir-accesibilidad">Configuración</button></div>
+        </div>
+      </main>
+      {{PUBLIC_FOOTER}}
+    </div>
+  </template>
+
+  <template id="autenticacion-estructura-plantilla">
+    <div class="publico-sitio publico-autenticacion-sitio">
+      {{PUBLIC_HEADER}}
+      <main class="autenticacion-publico-principal">
+        <div class="autenticacion-disposicion">
+          <section class="autenticacion-marca-panel">
+            <div class="autenticacion-marca-texto">
+              <p class="sobretitulo">Tu comunidad universitaria</p>
+              <h1>La universidad se vive mejor <span>en conexión.</span></h1>
+              <p>{{TAGLINE}}</p>
+              <div class="autenticacion-burbujas">
+                <span>Intereses en común</span><span>Horarios compatibles</span><span>Encuentros seguros</span>
+              </div>
+            </div>
+            <div class="autenticacion-marca-pie">ConectaU · Proyecto académico</div>
+          </section>
+          <section class="autenticacion-principal"><div class="autenticacion-tarjeta">{{AUTH_CONTENT}}</div></section>
+        </div>
+      </main>
+      {{PUBLIC_FOOTER}}
+    </div>
+  </template>
+
+ 
+  <template id="portada-pagina-plantilla">
+<div class="publico-sitio">
+{{PUBLIC_HEADER}}
+
+      <main>
+        <section class="publico-portada" id="portada-inicio">
+          <div class="publico-contenedor publico-portada-cuadricula">
+            <div class="publico-portada-texto">
+              <p class="publico-sobretitulo">Una comunidad universitaria más conectada</p>
+              <h1>Tu vida universitaria se disfruta más <em>cuando conectas.</em></h1>
+              <p class="publico-portada-destacado">ConectaU te ayuda a encontrar estudiantes que comparten tus intereses, coinciden con tus horarios y quieren vivir nuevas experiencias dentro de la universidad.</p>
+              <div class="publico-portada-acciones">
+                <button class="publico-primario" type="button" data-accion="registro">Crear mi cuenta</button>
+                <a class="publico-secundario" href="#quienes-somos">Conoce nuestra propuesta</a>
+              </div>
+              <div class="publico-portada-confianza"><span>Conecta por intereses, disponibilidad y cercanía.</span></div>
+            </div>
+            <div class="publico-portada-visual" aria-label="Espacio para una fotografía de estudiantes compartiendo en la universidad">
+              <div class="publico-imagen-marco portada-imagen-marco">
+                <img src="imagenes/portada.jpg" alt="Espacio reservado para una fotografía de estudiantes en el campus universitario">
+                <div class="publico-imagen-leyenda">Personas, intereses y experiencias que conectan.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="publico-valor-franja">
+          <div class="publico-contenedor publico-valor-interior">
+            <span>ConectaU reúne tres elementos clave:</span>
+            <div>Intereses compartidos</div>
+            <div>Horarios compatibles</div>
+            <div>Cercanía en el campus</div>
+          </div>
+        </section>
+
+        <section class="publico-seccion" id="quienes-somos">
+          <div class="publico-contenedor publico-acerca-cuadricula">
+            <div>
+              <p class="publico-seccion-antetitulo">Conoce nuestra propuesta</p>
+              <h2>¿Quiénes somos?</h2>
+              <p class="publico-seccion-destacado">Somos ConectaU, un proyecto universitario que nace con la idea de hacer más fácil la integración entre estudiantes.</p>
+            </div>
+            <div class="publico-acerca-texto">
+              <p>Sabemos que la etapa universitaria no se trata únicamente de asistir a clases. También es una oportunidad para conocer personas, compartir intereses, formar amistades y participar en nuevas experiencias.</p>
+              <p>Por eso proponemos una plataforma que ayuda a descubrir estudiantes compatibles tomando en cuenta sus gustos, disponibilidad y cercanía dentro del entorno universitario.</p>
+              <p class="publico-resaltado-linea">Queremos que encontrar con quién estudiar, conversar o realizar una actividad sea más sencillo.</p>
+            </div>
+          </div>
+          <div class="publico-contenedor publico-acerca-tarjetas">
+            <article><h3>Conexiones auténticas</h3><p>Facilitamos primeros acercamientos a partir de intereses compartidos.</p></article>
+            <article><h3>Tiempo que coincide</h3><p>Consideramos las rutinas y espacios libres de cada estudiante.</p></article>
+            <article><h3>Experiencias compartidas</h3><p>Promovemos actividades y encuentros en espacios del campus.</p></article>
+          </div>
+        </section>
+
+        <section class="publico-seccion publico-mision-seccion" id="mision-vision">
+          <div class="publico-contenedor">
+            <div class="publico-seccion-titular">
+              <p class="publico-seccion-antetitulo">Nuestro propósito</p>
+              <h2>Misión y visión</h2>
+              <p>La razón que impulsa el desarrollo de ConectaU.</p>
+            </div>
+            <div class="publico-mision-cuadricula">
+              <article class="publico-mision-tarjeta mision-tarjeta"><p class="publico-seccion-antetitulo">Misión</p><h3>Acercar a los estudiantes</h3><p>Facilitar la integración universitaria conectando estudiantes según sus intereses, disponibilidad y cercanía, para que puedan construir relaciones y compartir actividades de forma sencilla y segura.</p></article>
+              <article class="publico-mision-tarjeta vision-tarjeta"><p class="publico-seccion-antetitulo">Visión</p><h3>Una comunidad más unida</h3><p>Ser una plataforma de referencia para fortalecer la vida universitaria, donde cada estudiante tenga más oportunidades de encontrar personas afines y participar en experiencias compartidas.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="publico-seccion" id="objetivos">
+          <div class="publico-contenedor">
+            <div class="publico-seccion-titular">
+              <p class="publico-seccion-antetitulo">Lo que buscamos lograr</p>
+              <h2>Nuestros objetivos</h2>
+              <p>ConectaU se enfoca en necesidades concretas de la experiencia universitaria.</p>
+            </div>
+            <div class="publico-objetivos-cuadricula">
+              <article>
+                <h3>Facilitar la integración</h3>
+                <p>Ayudamos a los estudiantes, especialmente a quienes recién ingresan, a integrarse y conocer personas de su comunidad universitaria.</p>
+              </article>
+              <article>
+                <h3>Encontrar afinidades</h3>
+                <p>Descubre estudiantes con intereses, pasatiempos y formas de interactuar que coinciden con los tuyos.</p>
+              </article>
+              <article>
+                <h3>Aprovechar el tiempo libre</h3>
+                <p>Identifica horarios libres en común para organizar encuentros y actividades de manera sencilla.</p>
+              </article>
+              <article>
+                <h3>Promover encuentros seguros</h3>
+                <p>Fomentamos reuniones en espacios públicos del campus y brindamos herramientas para cuidar tu privacidad.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="publico-seccion publico-funciones-seccion" id="que-ofrecemos">
+          <div class="publico-contenedor">
+            <div class="publico-seccion-titular">
+              <p class="publico-seccion-antetitulo">Explora ConectaU</p>
+              <h2>Todo lo que necesitas para conectar.</h2>
+              <p>Selecciona una opción del menú superior para conocer cada parte de la experiencia.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="publico-funcion-detalle" id="publico-descubrir">
+          <div class="publico-contenedor funcion-detalle-cuadricula">
+            <div class="publico-imagen-marco funcion-imagen-marco"><img src="imagenes/descubrir.jpg" alt="Espacio reservado para una imagen de estudiantes descubriendo perfiles compatibles"></div>
+            <div class="funcion-detalle-texto"><p class="publico-seccion-antetitulo">Conexiones compatibles</p><h2>Descubrir estudiantes</h2><p>Encuentra estudiantes verificados que comparten tus intereses, tienen actividades en común y pueden coincidir contigo en horarios y zonas del campus.</p><ul><li>Perfiles con intereses compartidos.</li><li>Compatibilidad y motivos de sugerencia.</li><li>Filtros por actividad, interés, estilo y cercanía.</li></ul><button class="publico-primario" type="button" data-accion="modulo-publico" data-ruta="discover">Explorar Descubrir</button></div>
+          </div>
+        </section>
+
+        <section class="publico-funcion-detalle funcion-detalle-tono" id="publico-actividades">
+          <div class="publico-contenedor funcion-detalle-cuadricula invertido">
+            <div class="publico-imagen-marco funcion-imagen-marco"><img src="imagenes/actividades.jpg" alt="Espacio reservado para una fotografía de actividades entre estudiantes en el campus"></div>
+            <div class="funcion-detalle-texto"><p class="publico-seccion-antetitulo">Planes para compartir</p><h2>Actividades universitarias</h2><p>Organiza o encuentra encuentros breves para estudiar, tomar café, conversar o practicar deportes en puntos públicos del campus.</p><ul><li>Consulta actividades, cupos y quiénes se unieron.</li><li>Crea actividades con hora, duración y punto de encuentro.</li><li>Únete y conversa en el chat de grupo de cada actividad.</li></ul><button class="publico-primario" type="button" data-accion="modulo-publico" data-ruta="activities">Ver actividades</button></div>
+          </div>
+        </section>
+
+        <section class="publico-funcion-detalle" id="publico-chats">
+          <div class="publico-contenedor funcion-detalle-cuadricula">
+            <div class="mini-chat" aria-label="Ejemplo de un chat en ConectaU">
+              <div class="mini-chat-superior"><div class="mini-foto">LT</div><div><strong>Lucía Torres</strong><small>Comunicaciones · 6.º ciclo</small></div></div>
+              <div class="mini-chat-cuerpo">
+                <div class="msj">hola! vi q tambien estudias para calculo<small>10:02</small></div>
+                <div class="msj yo">sii, mañana es la practica jaja<small>10:04</small></div>
+                <div class="msj">quieres estudiar juntos? yo tengo libre a las 3<small>10:05</small></div>
+                <div class="msj yo">dale, en la biblioteca?<small>10:06</small></div>
+                <div class="msj">ya, ahi nos vemos<small>10:06</small></div>
+              </div>
+              <div class="mini-chat-entrada"><span>Escribe un mensaje</span><b>Enviar</b></div>
+            </div>
+            <div class="funcion-detalle-texto"><p class="publico-seccion-antetitulo">Comunicación cercana</p><h2>Chats y conexiones</h2><p>Cuando una solicitud es aceptada, puedes conversar para romper el hielo y coordinar los detalles de una actividad.</p><p><strong>¿Cómo funciona?</strong></p><ol class="como-chat"><li>Le envías una solicitud de conexión a otro estudiante.</li><li>Si la acepta, se abre un chat solo entre ustedes dos. Si no, no pasa nada: puedes conectar con otras personas.</li><li>Escriben mensajes (máximo 500 caracteres) y pueden enviarse fotos o videos, con una descripción escrita opcional, para ponerse de acuerdo en la hora y el lugar.</li><li>Si alguien te molesta, lo puedes reportar desde el chat.</li></ol><button class="publico-primario" type="button" data-accion="modulo-publico" data-ruta="chat">Conocer los chats</button></div>
+          </div>
+        </section>
+
+        <section class="publico-funcion-detalle funcion-detalle-tono" id="publico-perfil">
+          <div class="publico-contenedor funcion-detalle-cuadricula invertido">
+            <div class="publico-imagen-marco funcion-imagen-marco"><img src="imagenes/perfil.jpg" alt="Espacio reservado para una imagen del perfil de estudiante de ConectaU"></div>
+            <div class="funcion-detalle-texto"><p class="publico-seccion-antetitulo">Tu espacio en la comunidad</p><h2>Tu perfil e intereses</h2><p>Presenta quién eres, qué estudias y qué te gusta hacer. Mantén tu información actualizada y controla qué datos quieres mostrar.</p><ul><li>Datos básicos, carrera y ciclo.</li><li>Intereses, pasatiempos y estilo de interacción.</li><li>Opciones de privacidad para tu información.</li></ul><button class="publico-primario" type="button" data-accion="modulo-publico" data-ruta="profile">Conocer mi perfil</button></div>
+          </div>
+        </section>
+
+        <section class="publico-seccion" id="como-funciona-publico">
+          <div class="publico-contenedor publico-como-cuadricula">
+            <div class="publico-como-introduccion">
+              <p class="publico-seccion-antetitulo">Un comienzo sencillo</p><h2>¿Cómo funciona?</h2>
+              <p>En pocos pasos puedes pasar de buscar compañía a compartir una experiencia universitaria.</p>
+              <button class="publico-primario" type="button" data-accion="registro">Comenzar ahora</button>
+            </div>
+            <div class="publico-pasos">
+              <article><span>01</span><div><h3>Crea tu perfil</h3><p>Completa tus datos básicos, carrera, intereses y actividades favoritas.</p></div></article>
+              <article><span>02</span><div><h3>Encuentra coincidencias</h3><p>Descubre personas compatibles según gustos, horarios y cercanía.</p></div></article>
+              <article><span>03</span><div><h3>Conecta y comparte</h3><p>Envía una solicitud, conversa y coordina actividades en tu campus.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="publico-acceso-seccion" id="accesibilidad-publico" aria-labelledby="acceso-titulo">
+          <div class="publico-contenedor">
+            <p class="publico-seccion-antetitulo">Diseño inclusivo</p>
+            <h2 id="acceso-titulo">ConectaU se adapta a ti y a tu situación.</h2>
+            <p class="acceso-introduccion">Una misma persona puede usar la plataforma en un pasillo con ruido, bajo el sol, caminando con una sola mano o con poco tiempo. Por eso la diseñamos para que siga siendo útil en cada caso.</p>
+            <div class="acceso-cuadricula">
+              <article><span class="acceso-numero">1</span><h3>Experiencias comparables</h3>
+                <ul><li>Hora, lugar, cupos y participantes siempre están escritos, no solo con colores o íconos.</li><li>Las fotos y videos del chat pueden llevar una descripción visible, para quien no puede verlos o escucharlos.</li><li>Cada archivo se puede descargar si no se puede reproducir.</li><li>Todas las funciones están disponibles para todas las personas: nadie recibe una versión reducida.</li></ul></article>
+              <article><span class="acceso-numero">2</span><h3>Considera tu situación</h3>
+                <ul><li>Texto más grande cuando estás cansado o sin lentes.</li><li>Alto contraste para usarla a pleno sol.</li><li>Botones grandes para usarla caminando o con una sola mano.</li><li>Menos movimiento y avisos que duran más para concentrarte a tu ritmo.</li></ul></article>
+            </div>
+            <button class="publico-primario" type="button" data-accion="abrir-accesibilidad">Abrir configuración</button>
+          </div>
+        </section>
+
+        <section class="publico-seguridad-seccion" id="seguridad-publico">
+          <div class="publico-contenedor publico-seguridad-cuadricula">
+            <div><p class="publico-seccion-antetitulo">Confianza y bienestar</p><h2>Conectar también significa sentirte seguro.</h2><p>La propuesta de ConectaU contempla verificación institucional, controles de privacidad, reportes y puntos de encuentro públicos dentro del campus.</p></div>
+            <div class="seguridad-puntos"><div><span><img src="iconos/check.svg" alt="" class="icono"></span><div><strong>Perfiles verificados</strong><small>Acceso pensado para la comunidad universitaria.</small></div></div><div><span><img src="iconos/check.svg" alt="" class="icono"></span><div><strong>Privacidad bajo tu control</strong><small>Decide qué información mostrar y cómo compartir tu ubicación aproximada.</small></div></div><div><span><img src="iconos/check.svg" alt="" class="icono"></span><div><strong>Encuentros en el campus</strong><small>Actividades en puntos públicos y concurridos.</small></div></div></div>
+          </div>
+        </section>
+
+        <section class="publico-inferior-llamado">
+          <div class="publico-contenedor publico-inferior-interior"><div><p class="publico-seccion-antetitulo">Tu comunidad comienza aquí</p><h2>Haz que tu experiencia universitaria tenga más conexiones.</h2><p>Descubre personas y actividades que pueden convertirse en parte de tu día.</p></div><button class="publico-primario" type="button" data-accion="registro">Únete a ConectaU</button></div>
+        </section>
+      </main>
+
+      <footer class="publico-pie">
+        <div class="publico-contenedor">
+          <div class="publico-pie-principal">
+            <div class="publico-pie-marca"><a class="publico-logotipo" href="#portada-inicio"><img src="imagenes/loguito.png" alt="Logo ConectaU" class="publico-logotipo-imagen"><span>Conecta<span>U</span></span></a><p>Conexiones que hacen más cercana la vida universitaria.</p></div>
+            <div class="publico-pie-enlaces"><a href="#quienes-somos">Quiénes somos</a><a href="#objetivos">Objetivos</a><a href="#como-funciona-publico">Cómo funciona</a><button type="button" data-accion="ingreso">Iniciar sesión</button><button type="button" data-accion="abrir-accesibilidad">Configuración</button></div>
+          </div>
+          <div class="publico-pie-inferior"><span>© {{YEAR}} ConectaU · Proyecto académico.</span></div>
+        </div>
+      </footer>
+    </div>
+  </template>
+
+  <noscript>ConectaU necesita JavaScript para mostrar sus funcionalidades interactivas.</noscript>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
